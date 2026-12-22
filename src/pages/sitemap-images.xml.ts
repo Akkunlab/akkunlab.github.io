@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { fetchActivities, fetchPortfolioContent, fetchWorks } from '@/utils/notion';
+import { fetchNotionPage, fetchNotionPageList } from '@/utils/notion';
 import { splitContentByLanguage } from '@/utils/markdown';
 import { SITE_URL } from '@/constants';
 import { DEFAULT_LOCALE, LOCALES, localizePath, localizeRecord } from '@/i18n';
@@ -24,8 +24,18 @@ const resolveUrl = (url: string, siteUrl: string): string =>
 
 export const GET: APIRoute = async () => {
   const siteUrl = SITE_URL.replace(/\/+$/, '');
+  const PORTFOLIO_DATABASE_ID = import.meta.env.PORTFOLIO_DATABASE_ID;
 
-  const [works, activities] = await Promise.all([fetchWorks(), fetchActivities()]);
+  const [works, activities] = await Promise.all([
+    fetchNotionPageList(PORTFOLIO_DATABASE_ID, {
+      types: ['作品', '記事'],
+      sorts: [{ property: 'event', direction: 'descending' }],
+    }),
+    fetchNotionPageList(PORTFOLIO_DATABASE_ID, {
+      types: ['活動'],
+      sorts: [{ property: 'event', direction: 'descending' }],
+    }),
+  ]);
 
   const pages = [
     ...works.map((p) => ({ ...p, basePath: '/works' })),
@@ -35,7 +45,7 @@ export const GET: APIRoute = async () => {
   const entries: string[] = [];
 
   for (const page of pages) {
-    const pageData = await fetchPortfolioContent(page.id);
+    const pageData = await fetchNotionPage(page.id);
     if (!pageData?.content) continue;
 
     const parts = splitContentByLanguage(pageData.content);
