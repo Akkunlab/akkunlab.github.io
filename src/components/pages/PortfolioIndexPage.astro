@@ -1,9 +1,8 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { localizeTag } from '@/utils/articles';
 import { buildTagsFromPages, fetchWorks, fetchActivities } from '@/utils/notion';
 import { generateTagString } from '@/utils/tagUtils';
-import { localizePath, localizeRecords, useTranslations, type Locale } from '@/i18n';
+import { localizeContentLabel, localizePath, localizeRecords, useTranslations, type Locale } from '@/i18n';
 import SectionHeading from '@/components/SectionHeading.astro';
 import SectionBackground from '@/components/SectionBackground.astro';
 import PortfolioCard from '@/components/PortfolioCard.astro';
@@ -46,7 +45,7 @@ const bgImage = kind === 'works' ? heroImage_1 : activityImage;
           class="btn filter-btn btn-outline rounded-full btn-md m-1.5 text-base hover:bg-button-active hover:text-button-active-content backdrop-blur-lg shadow-xl border border-button-border"
           data-tag={tag.id}
         >
-          {localizeTag(tag.name, locale)}
+          {localizeContentLabel(tag.name, locale)}
         </button>
       ))}
     </div>
