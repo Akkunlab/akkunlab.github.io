@@ -798,7 +798,7 @@ export const fetchActivities = (): Promise<NotionRecord[]> => fetchPortfolio(['�
 export const fetchPortfolioContent = async (
   id: string,
 ): Promise<{ content: string; ogImage: string } | null> =>
-  findArticleContent(id) ?? fetchNotionPage(id);
+  (await findArticleContent(id)) ?? fetchNotionPage(id);
 
 // 詳細ページの getStaticPaths 共通化
 export const buildDetailStaticPaths = async (

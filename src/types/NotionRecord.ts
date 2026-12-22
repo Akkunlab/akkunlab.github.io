@@ -17,6 +17,8 @@ export interface NotionRecord {
   updated?: string;
   published?: boolean;
   image?: string;
+  // 記事ファイルの版。公開した内容が反映されたかを Mikoto が確かめる
+  version?: string;
 
   // Skills
   subcategory?: string;

@@ -150,7 +150,7 @@ const downloadAndConvert = async (url: string, format: ImageFormat, quality: num
  * Cloudflare R2 へアクセスするための S3 互換クライアントを取得
  * @returns クライアントと接続設定
  */
-const getR2Client = () => {
+export const getR2Client = () => {
   const config = getR2Config();
   if (!config) {
     throw new Error('Cloudflare R2 environment variables are not configured.');
