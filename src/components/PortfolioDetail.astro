@@ -1,12 +1,13 @@
 ---
 import { formatDateShort } from '@/utils/dateFormat';
 import { getIconName } from '@/utils/icon';
+import { localizeTag } from '@/utils/articles';
 import { normalizeTagName } from '@/utils/tagUtils';
 import Layout from '@/layouts/Layout.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import Button from '@/components/Button.astro';
 import { MARKDOWN_STYLES } from '@/constants';
-import { getLangFromUrl, localizeContentLabel, localizePath, useTranslations } from '@/i18n';
+import { getLangFromUrl, localizePath, useTranslations } from '@/i18n';
 import { Icon } from 'astro-icon/components';
 import type { Tag } from '@/types/Tag';
 
@@ -98,7 +99,7 @@ const shouldShowUpdatedDate = updated && publish &&
                     class="text-primary bg-primary-content hover:bg-primary hover:text-primary-content px-3 py-1 border border-button-border rounded-full shadow-md transition-colors duration-200 cursor-pointer select-none"
                     href={`${basePath}?tag=${normalizeTagName(name)}`}
                   >
-                    {localizeContentLabel(name, locale)}
+                    {localizeTag(name, locale)}
                   </a>
                 ))}
             </div>

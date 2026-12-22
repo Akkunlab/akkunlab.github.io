@@ -14,6 +14,7 @@ import {
   getDevImagePublicPath,
 } from './cache';
 import type { CacheEntry } from './cache';
+import { findArticleContent, mergeArticles } from './articles';
 import { ensureImageCached } from './imageCache';
 import { normalizeTagName } from './tagUtils';
 import { isHttpUrl } from './url';
@@ -778,19 +779,26 @@ export const buildTagsFromPages = (pages: NotionRecord[]): Tag[] => {
 
 const PORTFOLIO_DATABASE_ID = import.meta.env.PORTFOLIO_DATABASE_ID;
 
-// 作品一覧（作品・記事）を制作日の降順で取得
-export const fetchWorks = (): Promise<NotionRecord[]> =>
-  fetchNotionPageList(PORTFOLIO_DATABASE_ID, {
-    types: ['作品', '記事'],
+// 指定した種類の一覧を、記事ファイルも合わせて event の降順で取得
+const fetchPortfolio = async (types: string[]): Promise<NotionRecord[]> => {
+  const records = await fetchNotionPageList(PORTFOLIO_DATABASE_ID, {
+    types,
     sorts: [{ property: 'event', direction: 'descending' }],
   });
+  return mergeArticles(records, types);
+};
+
+// 作品一覧（作品・記事）を制作日の降順で取得
+export const fetchWorks = (): Promise<NotionRecord[]> => fetchPortfolio(['作品', '記事']);
 
 // 活動一覧を実施日の降順で取得
-export const fetchActivities = (): Promise<NotionRecord[]> =>
-  fetchNotionPageList(PORTFOLIO_DATABASE_ID, {
-    types: ['活動'],
-    sorts: [{ property: 'event', direction: 'descending' }],
-  });
+export const fetchActivities = (): Promise<NotionRecord[]> => fetchPortfolio(['活動']);
+
+// 作品・活動の本文を取得（記事ファイルならその本文、それ以外は Notion）
+export const fetchPortfolioContent = async (
+  id: string,
+): Promise<{ content: string; ogImage: string } | null> =>
+  findArticleContent(id) ?? fetchNotionPage(id);
 
 // 詳細ページの getStaticPaths 共通化
 export const buildDetailStaticPaths = async (
