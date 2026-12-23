@@ -17,6 +17,7 @@ export interface NotionRecord {
   updated?: string;
   published?: boolean;
   image?: string;
+  version?: string;
 
   // Skills
   subcategory?: string;

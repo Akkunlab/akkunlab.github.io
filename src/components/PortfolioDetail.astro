@@ -1,12 +1,13 @@
 ---
 import { formatDateShort } from '@/utils/dateFormat';
 import { getIconName } from '@/utils/icon';
+import { createTagLocalizer } from '@/utils/articles';
 import { normalizeTagName } from '@/utils/tagUtils';
 import Layout from '@/layouts/Layout.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import Button from '@/components/Button.astro';
 import { MARKDOWN_STYLES } from '@/constants';
-import { getLangFromUrl, localizeContentLabel, localizePath, useTranslations } from '@/i18n';
+import { getLangFromUrl, localizePath, useTranslations } from '@/i18n';
 import { Icon } from 'astro-icon/components';
 import type { Tag } from '@/types/Tag';
 
@@ -29,17 +30,19 @@ interface Props {
   backLabel: string;      // 一覧に戻るボタンの文言（例: 作品一覧に戻る！）
   titleLang?: 'ja';       // タイトルが日本語フォールバックの場合のみ 'ja'
   contentLang?: 'ja';     // 本文が日本語フォールバックの場合のみ 'ja'
+  version?: string;
 }
 
 const {
   title, summary, category, tags, link, event, publish, updated,
   htmlContent, ogImage, jsonLd,
   basePath, sectionLabel, eventLabel, linkButtonText, backLabel,
-  titleLang, contentLang,
+  titleLang, contentLang, version,
 } = Astro.props;
 
 const locale = getLangFromUrl(Astro.url);
 const t = useTranslations(locale);
+const localizeTag = await createTagLocalizer(locale);
 
 const breadcrumbItems = [
   { label: t.detail.home, href: localizePath('/', locale), isHome: true },
@@ -53,7 +56,7 @@ const shouldShowUpdatedDate = updated && publish &&
 ---
 
 <Layout title={title} description={summary} ogImage={ogImage} ogType="article" jsonLd={jsonLd}>
-  <div class="pt-36 pb-40 px-0 md:px-16 min-h-screen bg-content-bg">
+  <div class="pt-36 pb-40 px-0 md:px-16 min-h-screen bg-content-bg" data-article-version={version}>
 
     <!-- ヘッダーセクション -->
     <div class="max-w-4xl mx-auto px-4 md:px-0">
@@ -98,7 +101,7 @@ const shouldShowUpdatedDate = updated && publish &&
                     class="text-primary bg-primary-content hover:bg-primary hover:text-primary-content px-3 py-1 border border-button-border rounded-full shadow-md transition-colors duration-200 cursor-pointer select-none"
                     href={`${basePath}?tag=${normalizeTagName(name)}`}
                   >
-                    {localizeContentLabel(name, locale)}
+                    {localizeTag(name)}
                   </a>
                 ))}
             </div>
