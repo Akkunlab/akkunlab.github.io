@@ -1,5 +1,5 @@
 ---
-import { fetchNotionPage } from '@/utils/notion';
+import { fetchPortfolioContent } from '@/utils/notion';
 import { markdownToHtml, splitContentByLanguage } from '@/utils/markdown';
 import { siteUrl, resolveAbsoluteUrl } from '@/utils/url';
 import PortfolioDetail from '@/components/PortfolioDetail.astro';
@@ -26,7 +26,7 @@ const event = record.event ?? '';
 const publish = record.publish ?? '';
 const updated = record.updated ?? '';
 
-const pageData = page.id ? await fetchNotionPage(page.id) : null;
+const pageData = page.id ? await fetchPortfolioContent(page.id) : null;
 const parts = pageData ? splitContentByLanguage(pageData.content) : { ja: null, en: null };
 const content = locale === 'ja' ? parts.ja : parts.en ?? parts.ja;
 const ogImage = pageData?.ogImage;
@@ -80,4 +80,5 @@ const jsonLd = {
   backLabel={td.backButton}
   titleLang={titleLang}
   contentLang={contentLang}
+  version={page.version}
 />

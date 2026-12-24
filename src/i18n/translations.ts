@@ -273,6 +273,7 @@ export const CONTENT_LABELS: Record<string, string> = {
   // 作品・活動のタグ
   'アート': 'Art',
   'キャリア': 'Career',
+  'ビジネス': 'Business',
   'ポートフォリオ': 'Portfolio',
   '大学': 'University',
   '大学院': 'Graduate School',
@@ -280,8 +281,10 @@ export const CONTENT_LABELS: Record<string, string> = {
   '感性': 'Kansei',
   '文部科学省': 'MEXT',
   '研究': 'Research',
+  '製造業': 'Manufacturing',
   '筑波大学': 'University of Tsukuba',
   '編入': 'Transfer Admission',
+  '展示会': 'Exhibition',
   '進学': 'Higher Education',
   '進路': 'Career Path',
   '高専': 'KOSEN',
