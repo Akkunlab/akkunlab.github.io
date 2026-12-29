@@ -24,7 +24,7 @@ Notion をコンテンツ源にした、Astro 製の日英バイリンガル・�
 - **日英バイリンガル** — 日本語をデフォルトに、英語版を `/en/` 配下で提供。未翻訳の項目は日本語にフォールバックする
 - **多層キャッシュと画像最適化** — メモリ → Cloudflare KV → ローカルの順に参照し、変更のあったページだけ再取得。画像は sharp で WebP 化して Cloudflare R2 に配置する
 - **SEO** — sitemap・画像 sitemap・hreflang・JSON-LD・OGP を出力し、ビルド成果物を圧縮する
-- **自動更新** — GitHub Actions が毎日 0:00 JST に Cloudflare Pages の Deploy Hook を叩く。Notion Webhook を受ける Cloudflare Worker が本文の下書きを LLM で生成する
+- **自動更新** — GitHub Actions が毎日 0:00 JST に Cloudflare Pages の Deploy Hook を叩く
 
 ## 技術スタック
 
@@ -34,8 +34,7 @@ Notion をコンテンツ源にした、Astro 製の日英バイリンガル・�
 | スタイル | [Tailwind CSS](https://tailwindcss.com/) 3 / [daisyUI](https://daisyui.com/) 4 / Noto Sans JP |
 | コンテンツ | [Notion API](https://developers.notion.com/) / notion-to-md / remark |
 | 画像 | sharp / Cloudflare R2 |
-| インフラ | [Cloudflare Pages](https://pages.cloudflare.com/) / KV / Workers |
-| LLM | OpenRouter |
+| インフラ | [Cloudflare Pages](https://pages.cloudflare.com/) / KV |
 
 ## セットアップ
 
@@ -58,7 +57,6 @@ src/
   i18n/             ロケール判定と翻訳辞書
   utils/            Notion 取得・キャッシュ・画像変換・Markdown 変換
 scripts/            KV キャッシュ削除・SNS 投稿
-workers/            Notion Webhook 用 Cloudflare Worker
 functions/api/      訪問数と閲覧の計測（Pages Functions + D1。Cookie・ブラウザ保存なし）
 migrations/         D1 のスキーマ
 .github/workflows/  日次リビルド
